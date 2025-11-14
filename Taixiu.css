@@ -1,0 +1,369 @@
+:root{
+    --panel:#0f1720;
+    --accent: #ffd166; /* Vàng tươi */
+    --accent-dark: #b8860b;
+    --muted: #cbd5e1;
+    --card: rgba(255,255,255,0.06);
+    --gold-border: #f0e7d8; /* Màu viền vàng nhạt */
+    --main-bg: #1c1c1c; /* Nền tối hơn */
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    min-height:100vh;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    /* Giả định có file ảnh nền */
+    background: url('hinhnen.pbg.webp') center/cover no-repeat fixed;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--muted);
+    overflow: hidden;
+}
+
+/* ---------- PLAY SCREEN ---------- */
+.center-screen{ width:100%; max-width:980px; padding:28px; }
+.play-screen{
+    display:flex; gap:24px; align-items:center; justify-content:center;
+    background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.65));
+    padding:40px; border-radius:18px; box-shadow:0 10px 40px rgba(0,0,0,0.6);
+}
+.title { text-align:center; color:var(--accent); font-size:36px; font-weight:900; margin-bottom:6px; text-shadow: 0 0 10px rgba(255, 209, 102, 0.7);}
+.subtitle { text-align:center; color:#f0e7d8; margin-bottom:20px; }
+.play-btn{
+    background: linear-gradient(180deg,var(--accent),var(--accent-dark));
+    color:#111; border:none; padding:18px 42px; border-radius:12px; font-weight:700; cursor:pointer;
+    box-shadow: 0 6px 18px rgba(184,134,11,0.5);
+    transition: transform 0.2s;
+}
+.play-btn:hover { transform: scale(1.05); }
+
+/* ---------- GAME PANEL ---------- */
+.game-wrap{ display:none; width:100%; max-width:980px; position: relative;}
+.game{
+    display:flex; gap:20px; align-items:flex-start; background:rgba(0,0,0,0.7); padding:18px; border-radius:16px;
+    border:3px solid #666; /* Viền xám đậm */
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+}
+
+.left{
+    width: 580px; padding:12px 18px;
+}
+
+.top-row{
+    display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px;
+    position: relative;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.timer { font-size:24px; color:#ff3b3b; font-weight:900; text-shadow: 0 0 5px #ff0000; }
+.balance { font-weight:900; color:#00ff00; font-size: 20px; }
+
+/* Nút Nạp tiền */
+.recharge-btn {
+    background: linear-gradient(180deg, #4CAF50, #45a049);
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+/* board Tài / Xỉu */
+.board {
+    /* ĐÃ SỬA: TĂNG margin-bottom để tạo không gian bên dưới cho dòng TỔNG CƯỢC */
+    display:flex;
+    gap: 40px;
+    justify-content:center;
+    margin:12px 0 60px 0;
+    position: relative;
+    border-radius:18px;
+    padding: 8px;
+    background: linear-gradient(180deg, #333333, #111111);
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+.board::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 3px solid var(--accent);
+    border-radius: 20px;
+    pointer-events: none;
+    box-shadow: 0 0 15px var(--accent);
+}
+
+.side {
+    /* ĐÃ SỬA: Dùng Flexbox để điều khiển vị trí dọc của các thành phần */
+    flex: 1;
+    height: 110px; /* Giảm nhẹ chiều cao */
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Đẩy TÀI/XỈU lên trên và nút CHỌN/Số tiền xuống dưới */
+    align-items: center;
+    background: linear-gradient(180deg, #8b4513, #5a2e0a);
+    border: 3px solid #ffde6b;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5), inset 0 0 10px rgba(255,255,255,0.2);
+    color: #fff; font-weight: 900; font-size: 40px;
+    position: relative;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    padding-top: 15px;
+    padding-bottom: 5px;
+    transition: all 0.2s ease-in-out;
+}
+/* ĐÃ SỬA: Sử dụng margin-top: auto để đẩy số tiền cược lên trên nút CHỌN */
+.side small {
+    font-size: 20px;
+    color: var(--accent);
+    margin-top: auto;
+    display: block;
+    font-weight: 700;
+    text-shadow: none;
+    margin-bottom: 5px; /* Thêm khoảng cách với nút CHỌN */
+}
+.side-meta { font-size: 12px; font-weight: 400; position: absolute; top: 8px; color: var(--gold-border); }
+.side:first-child .side-meta { left: 8px; }
+.side:last-child .side-meta { right: 8px; }
+
+.side.disabled{ opacity:0.45; pointer-events:none; }
+.side.highlight{
+    border-color:rgb(255, 0, 0);
+    box-shadow: 0 0 20px rgb(255, 0, 0), inset 0 0 10px rgba(255,255,255,0.4);
+    cursor: pointer;
+}
+.side.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(255, 209, 102, 0.7);
+    transform: scale(1.03);
+}
+
+/* Nút CHỌN */
+.side-select-btn {
+    /* ĐÃ SỬA: Đặt thành static để nó là một flex item, không bị che bởi absolute/transform */
+    position: static;
+    padding: 5px 15px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 14px;
+    width: 90%;
+    max-width: none;
+    background: linear-gradient(180deg, #1e90ff, #0066cc);
+    color: #fff;
+    border: 2px solid #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+    transition: background 0.2s;
+    z-index: 10;
+    margin-top: 5px; /* Giữ khoảng cách với số tiền cược (small) */
+}
+/* ĐÃ XÓA các rule left/right/transform cho #sideTai .side-select-btn và #sideXiu .side-select-btn */
+
+.side-select-btn.selected {
+    background: linear-gradient(180deg, #00cc00, #008000);
+    border-color: var(--accent);
+}
+
+/* dice area */
+.dice-area{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    height: 180px;
+    width: 100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* Bát */
+.bowl{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:160px; height:160px; z-index:10;
+    background: radial-gradient(circle at center, #ffdf8d, #b8860b);
+    border-radius:50%;
+    border: 5px solid #fff;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.9), inset 0 0 15px rgba(255,255,255,0.7);
+    transition:transform 0.5s ease, opacity 0.5s ease;
+    cursor:pointer;
+    pointer-events: all;
+}
+.bowl.toss{ animation:toss-animation 0.3s infinite alternate; }
+@keyframes toss-animation {
+    from{ transform: translate(-50%, -50%) rotate(0deg); }
+    to{ transform: translate(-50%, -50%) rotate(5deg); }
+}
+.bowl.move-up{
+    transform: translate(-50%, -150%) scale(1.1);
+    opacity: 1;
+    transition: transform 1.5s ease-out;
+}
+.bowl.open{
+    opacity:0;
+    transform: translate(-50%, -250%) scale(0.8);
+    transition: opacity 1s 4s ease-out, transform 1s 4s ease-out;
+}
+
+.dice-box {
+    position:absolute; z-index:9;
+    display:flex; gap:12px;
+    justify-content:center; align-items:center;
+}
+
+/* Xúc xắc */
+.dice {
+    width:45px; height:45px;
+    border-radius:10px;
+    background:#fff;
+    position:relative;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    display:flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-content: space-evenly;
+    align-items: center;
+    padding: 4px;
+    border: 2px solid #333;
+}
+.dot {
+    width:8px; height:8px;
+    background:#d80000;
+    border-radius:50%;
+    box-shadow: inset 0 0 3px rgba(0,0,0,0.8);
+}
+/* Các quy tắc định vị chấm cho từng mặt xúc xắc */
+.dice.one .dot:nth-child(1) { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.dice.three .dot:nth-child(2) { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.dice.five .dot:nth-child(3) { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+
+/* right panel */
+.right { width:320px; padding:12px 16px; border-left:1px solid rgba(255,255,255,0.03); }
+.bets { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0; }
+.amt-btn {
+    padding:8px 14px; border-radius:8px; border:1px solid var(--accent);
+    background:linear-gradient(180deg, #1f1f1f, #0d0d0d); color:var(--accent);
+    cursor:pointer; font-weight: 700;
+}
+.amt-btn.active{
+    background:linear-gradient(180deg, #ffd166, #b8860b);
+    color:#111;
+    border-color: #fff;
+}
+
+.action-row{ display:flex; gap:8px; margin-top:8px; }
+.action {
+    flex:1; padding:12px 10px; border-radius:9px;
+    background:linear-gradient(180deg,#8d4900,#4a2700);
+    border:2px solid #ffd166;
+    color:#fff; font-weight:700; cursor:pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    transition: background 0.2s;
+}
+.action:hover { background:linear-gradient(180deg,#a85b00,#633500); }
+.action.cancel{ border-color:#ff6b6b; color:#ff9b9b; background:linear-gradient(180deg, #331111, #1a0808); }
+.action.cancel:hover { background:linear-gradient(180deg, #441818, #220b0b); }
+.action.all-in { background: linear-gradient(180deg, #990000, #550000); border-color: red; }
+.action.all-in:hover { background: linear-gradient(180deg, #b00000, #660000); }
+
+#openBowlBtn {
+    background:linear-gradient(180deg,#0e6b0e,#074a07);
+    border-color: #0f0;
+}
+#openBowlBtn:hover {
+    background:linear-gradient(180deg,#158315,#095809);
+}
+
+.note { font-size:13px; color:#d8d8d8; margin-top:10px; }
+
+.history { margin-top:16px; }
+.hist-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.hist-dot {
+    width:24px; height:24px; border-radius:50%; border:2px solid #222;
+    display:flex; align-items:center; justify-content:center; font-size:14px; font-weight: 700;
+}
+.hist-dot.tai { background:#e74c3c; color:#fff; border-color:#c0392b; }
+.hist-dot.xiu { background:#3498db; color:#fff; border-color:#2980b9; }
+
+.status { margin-top:10px; font-weight:700; color:#ffebc2; text-align: center; font-size: 16px; }
+
+/* Nút rút tiền */
+#withdrawBtn {
+    position: absolute;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: 900;
+    border-radius: 10px;
+    border: 2px solid #fff;
+    background: linear-gradient(180deg, #333, #111);
+    color: #ffde6b;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.8);
+    transition: background 0.3s, transform 0.3s;
+}
+#withdrawBtn:hover {
+    background: linear-gradient(180deg, #444, #222);
+    transform: translateX(-50%) scale(1.05);
+}
+
+/* Modal styles (Giữ nguyên) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+}
+.modal-content {
+    background-color: var(--panel);
+    margin: 15% auto;
+    padding: 30px;
+    border: 3px solid var(--accent);
+    width: 80%;
+    max-width: 450px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.9);
+    color: var(--muted);
+    position: relative;
+    text-align: center;
+}
+.modal-content h2 {
+    color: var(--accent);
+    margin-top: 0;
+    font-size: 24px;
+}
+.modal-content input {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #555;
+    background-color: #222;
+    color: #fff;
+}
+.modal-content button {
+    margin-top: 15px;
+}
+
+/* responsive */
+@media(max-width:900px){
+    .game{ flex-direction:column; }
+    .left{ width:100% }
+    .right{ width:100%; border-left:none; border-top:1px solid rgba(255,255,255,0.03); margin-top:12px; }
+    .side { width: 48%; height: 100px; font-size: 30px; }
+    .board { gap: 10px; }
+}

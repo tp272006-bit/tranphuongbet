@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TranPhuongbet</title>
+    <link rel="stylesheet" href="Taixiu.css">
+</head>
+<body>
+<div class="center-screen">
+
+    <div id="startScreen" class="play-screen">
+        <div>
+            <div class="title">🎲 TÀI XỈU 🎲</div>
+            <div class="subtitle">Trò chơi Tài Xỉu - Nhấn Play để bắt đầu</div>
+            <div style="text-align:center;">
+                <button id="playBtn" class="play-btn">PLAY</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameWrap" class="game-wrap" aria-hidden="true">
+
+        <div style="text-align: center; margin-bottom: 20px;">
+            <button id="rechargeBtn" class="recharge-btn" style="padding: 12px 30px; font-size: 16px;">Nạp tiền</button>
+        </div>
+
+        <div class="game">
+            <div class="left">
+                <div class="top-row">
+                    <div class="timer">⏱ Vòng: <span id="time">60</span>s</div>
+                    <div class="balance">💰 <span id="balanceVal">500,000</span> VND</div>
+                </div>
+
+                <div class="board">
+                    <div id="sideTai" class="side">
+                        <div class="side-meta" style="left: 8px;">Người chơi: <span id="playersTai">2093</span></div>
+                        TÀI
+                        <small id="sideTaiBet">0</small>
+                        <button class="side-select-btn" data-side="tai">CHỌN TÀI</button>
+                    </div>
+
+                    <div class="dice-area">
+                        <div id="diceBox" class="dice-box"></div>
+                        <div id="bowl" class="bowl"></div>
+                    </div>
+
+                    <div id="sideXiu" class="side">
+                        <div class="side-meta" style="right: 8px;">Người chơi: <span id="playersXiu">1805</span></div>
+                        XỈU
+                        <small id="sideXiuBet">0</small>
+                        <button class="side-select-btn" data-side="xiu">CHỌN XỈU</button>
+                    </div>
+                </div>
+
+                <div style="text-align:center; font-size: 18px; color: #ffebc2; margin-top: 15px;">
+                    Tổng cược của bạn: <span id="totalPlacedAmount" style="font-weight:700; color:var(--accent);">0</span>
+                </div>
+
+                <div class="status" id="statusMsg" style="display:block;">Bắt đầu vòng mới. Hãy chọn cửa và đặt cược!</div>
+
+            </div>
+
+            <div class="right">
+                <div style="font-weight:800; color:var(--accent); margin-bottom:5px;">Chọn tiền cược</div>
+                <div class="bets">
+                    <button class="amt-btn" data-value="10000">10K</button>
+                    <button class="amt-btn" data-value="50000">50K</button>
+                    <button class="amt-btn" data-value="100000">100K</button>
+                    <button class="amt-btn" data-value="500000">500K</button>
+                    <button class="amt-btn" data-value="1000000">1M</button>
+                    <button class="amt-btn" data-value="5000000">5M</button>
+                </div>
+
+                <div style="margin-top:15px; font-size:14px; font-weight: 700; color: var(--gold-border);">Hành động</div>
+                <div class="action-row">
+                    <button id="cancelBtn" class="action cancel">HỦY</button>
+                    <button id="betActionBtn" class="action">ĐẶT CƯỢC</button>
+                    <button id="allInBtn" class="action all-in">ALL-IN</button>
+                </div>
+
+                <button id="openBowlBtn" class="action" style="margin-top:8px; width:100%;">TỰ MỞ BÁT</button>
+
+                <div class="note">Ghi chú: Tiền bị trừ khi bấm "ĐẶT CƯỢC". Bấm "HỦY" để xóa số tiền đã chọn.</div>
+
+                <div class="history">
+                    <div style="font-weight:800; color:var(--accent); margin-bottom:8px;">Lịch sử (mới → cũ)</div>
+                    <div id="historyRow" class="hist-row"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <button id="withdrawBtn">RÚT TIỀN</button>
+    </div>
+
+</div>
+
+<div id="rechargeModal" class="modal">
+    <div class="modal-content">
+        <span id="closeModalBtnTop" class="close-button" style="position: absolute; top: 10px; right: 20px; font-size: 30px; cursor: pointer;">&times;</span>
+        <h2>Nạp tiền vào tài khoản</h2>
+        <p>Vui lòng quét mã QR hoặc chuyển khoản theo thông tin dưới đây:</p>
+        <img src="ma.png" alt="Mã QR nạp tiền" class="recharge-image" style="max-width: 150px; border-radius: 8px; margin: 15px auto;">
+        <p>Để nhận tiền nhanh chóng, vui lòng liên hệ hỗ trợ sau khi chuyển khoản.</p>
+        <button id="closeModalBtn" class="modal-ok-btn">Đã chuyển khoản/Xong</button>
+    </div>
+</div>
+
+<div id="withdrawModal" class="modal">
+    <div class="modal-content">
+        <span id="closeWithdrawModalBtn" class="close-button" style="position: absolute; top: 10px; right: 20px; font-size: 30px; cursor: pointer;">&times;</span>
+        <h2>Rút tiền về tài khoản</h2>
+        <p>Vui lòng nhập thông tin rút tiền.</p>
+        <input type="text" id="accountName" placeholder="Tên người thụ hưởng">
+        <input type="text" id="accountNumber" placeholder="Số tài khoản/Ví điện tử">
+        <input type="number" id="withdrawAmount" placeholder="Số tiền muốn rút (VND)">
+        <button id="confirmWithdrawBtn" class="modal-ok-btn">Xác nhận Rút tiền</button>
+    </div>
+</div>
+
+<script src="Taixiu.js"></script>
+</body>
+</html>
